@@ -16,7 +16,7 @@ import java.util.Set;
 import static net.bytebuddy.matcher.ElementMatchers.*;
 
 @AutoService(Plugin.class)
-public class DruidDataSourceTransformer extends AbstractPlugin {
+public class DruidDataSourcePlugin extends AbstractPlugin {
 
     @Override
     public Domain domain() {

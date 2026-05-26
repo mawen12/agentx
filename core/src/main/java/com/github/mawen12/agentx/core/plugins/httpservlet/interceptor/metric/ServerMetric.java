@@ -1,5 +1,7 @@
 package com.github.mawen12.agentx.core.plugins.httpservlet.interceptor.metric;
 
+import com.github.mawen12.agentx.api.Agent;
+import com.github.mawen12.agentx.api.logging.Logger;
 import com.github.mawen12.agentx.api.metric.Meter;
 import com.github.mawen12.agentx.api.metric.MetricRegistry;
 import com.github.mawen12.agentx.api.metric.NameFactory;
@@ -13,6 +15,7 @@ import static com.github.mawen12.agentx.api.metric.Metric.SubType.DEFAULT;
 import static com.github.mawen12.agentx.api.metric.Metric.SubType.ERROR;
 
 public class ServerMetric extends ServiceMetric {
+    private static final Logger LOGGER = Agent.getLogger(ServerMetric.class);
     public static final NameFactory SERVER_NAME_FACTORY = ServerNameFactory.INSTANCE.nameFactory();
 
     public ServerMetric(MetricRegistry metricRegistry, NameFactory nameFactory) {

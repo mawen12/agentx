@@ -1,8 +1,10 @@
 package com.github.mawen12.agentx.core.plugins.httpservlet.interceptor;
 
+import com.github.mawen12.agentx.api.Agent;
 import com.github.mawen12.agentx.api.context.Context;
 import com.github.mawen12.agentx.api.interceptor.MethodInfo;
 import com.github.mawen12.agentx.api.interceptor.NonReentrantInterceptor;
+import com.github.mawen12.agentx.api.logging.Logger;
 import com.github.mawen12.agentx.core.plugins.httpservlet.common.InternalAsyncListener;
 import com.github.mawen12.agentx.core.plugins.httpservlet.common.ServletUtils;
 
@@ -10,6 +12,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 public abstract class BaseInterceptor implements NonReentrantInterceptor {
+    private static final Logger LOGGER = Agent.getLogger(BaseInterceptor.class);
 
     @Override
     public void doBefore(MethodInfo methodInfo, Context ctx) {
