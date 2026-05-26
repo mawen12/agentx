@@ -55,18 +55,26 @@ public class DruidMetric extends ServiceMetric implements Runnable {
             WeakReference<DruidDataSource> value = entry.getValue();
             DruidDataSource druidDataSource = value.get();
             if (druidDataSource == null) {
+                LOGGER.info("registered druid datasource instance {} was gc.", entry.getKey());
                 iter.remove();
             } else if (druidDataSource.isInited()) {
-                int activeCount = druidDataSource.getActiveCount();
-                int poolingCount = druidDataSource.getPoolingCount();
-                int maxActive = druidDataSource.getMaxActive();
-                int waitThreadCount = druidDataSource.getWaitThreadCount();
+                // Don't use this, because lambda need object not primetive
+//                int activeCount = druidDataSource.getActiveCount();
+//                int poolingCount = druidDataSource.getPoolingCount();
+//                int maxActive = druidDataSource.getMaxActive();
+//                int waitThreadCount = druidDataSource.getWaitThreadCount();
+//                gauge(druidDataSource.getName(), DEFAULT, () -> () -> new DruidDataSourceGaugeMetricModel(
+//                        activeCount,
+//                        poolingCount,
+//                        maxActive,
+//                        waitThreadCount
+//                ));
 
                 gauge(druidDataSource.getName(), DEFAULT, () -> () -> new DruidDataSourceGaugeMetricModel(
-                        activeCount,
-                        poolingCount,
-                        maxActive,
-                        waitThreadCount
+                        druidDataSource.getActiveCount(),
+                        druidDataSource.getPoolingCount(),
+                        druidDataSource.getMaxActive(),
+                        druidDataSource.getWaitThreadCount()
                 ));
             }
         }

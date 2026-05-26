@@ -2,6 +2,8 @@ package com.github.mawen12.agentx.core.metric.prometheus;
 
 import com.codahale.metrics.*;
 import com.codahale.metrics.Timer;
+import com.github.mawen12.agentx.api.Agent;
+import com.github.mawen12.agentx.api.logging.Logger;
 import com.github.mawen12.agentx.api.metric.GaugeMetricModel;
 import com.github.mawen12.agentx.api.metric.Metric;
 import com.github.mawen12.agentx.api.metric.MetricName;
@@ -16,6 +18,7 @@ import io.prometheus.client.dropwizard.samplebuilder.SampleBuilder;
 import java.util.*;
 
 public class AgentPrometheusExports extends Collector implements Collector.Describable {
+    private static final Logger LOGGER = Agent.getLogger(AgentPrometheusExports.class);
     private static final MetricFilter METRIC_FILTER = MetricFilter.ALL;
 
     private final MetricRegistry metricRegistry;
@@ -204,7 +207,7 @@ public class AgentPrometheusExports extends Collector implements Collector.Descr
 
     class GaugeExports extends Exports<Gauge> {
         public GaugeExports() {
-            super(Type.GAUGE, Histogram.class);
+            super(Type.GAUGE, Gauge.class);
         }
 
         @Override

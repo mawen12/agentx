@@ -41,14 +41,12 @@ public class JvmMemoryMetric extends ServiceMetric implements Runnable {
             for (Map.Entry<Metric.SubType, MetricName> entry : map.entrySet()) {
                 MetricName metricName = entry.getValue();
 
-                Gauge<JvmMemoryGaugeMetricModel> gauge = () -> new JvmMemoryGaugeMetricModel(
+                metricRegistry.gauge(metricName.getName(), () -> () -> new JvmMemoryGaugeMetricModel(
                         usage.getInit(),
                         usage.getUsed(),
                         usage.getCommitted(),
                         usage.getMax()
-                );
-
-                metricRegistry.gauge(metricName.getName(), () -> gauge);
+                ));
             }
         }
     }

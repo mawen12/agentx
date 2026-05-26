@@ -57,20 +57,14 @@ public class TomcatMetric extends ServiceMetric implements Runnable {
             WeakReference<AbstractEndpoint<?, ?>> value = entry.getValue();
             AbstractEndpoint<?, ?> endpoint = value.get();
             if (endpoint == null) {
+                LOGGER.info("registered tomcat instance {} was gc.", entry.getKey());
                 iter.remove();
             } else {
-
-                int busy = endpoint.getCurrentThreadsBusy();
-                int count = endpoint.getCurrentThreadCount();
-                int max = endpoint.getMaxThreads();
-
-                Gauge<TomcatGaugeMetricModel> gauge = () -> new TomcatGaugeMetricModel(
-                        busy,
-                        count,
-                        max
-                );
-
-                gauge(endpoint.getName(), DEFAULT, () -> gauge);
+                gauge(endpoint.getName(), DEFAULT, () -> () -> new TomcatGaugeMetricModel(
+                        endpoint.getCurrentThreadsBusy(),
+                        endpoint.getCurrentThreadCount(),
+                        endpoint.getMaxThreads()
+                ));
             }
         }
     }
