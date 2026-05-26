@@ -7,12 +7,14 @@ import com.github.mawen12.agentx.api.logging.Logger;
 import com.github.mawen12.agentx.api.report.Reporter;
 import com.github.mawen12.agentx.core.utils.JsonUtils;
 import org.apache.kafka.clients.producer.KafkaProducer;
-import org.apache.kafka.clients.producer.ProducerConfig;
-import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.serialization.ByteArraySerializer;
+import zipkin2.reporter.AsyncReporter;
+import zipkin2.reporter.CheckResult;
+import zipkin2.reporter.Encoding;
+import zipkin2.reporter.kafka.KafkaSender;
 
+import java.util.Collections;
 import java.util.Objects;
-import java.util.Properties;
 
 import static com.github.mawen12.agentx.api.config.Constants.*;
 
@@ -22,6 +24,8 @@ public class DefaultReporter implements Reporter {
     private boolean enabled;
     private String topic;
     private KafkaProducer<byte[], byte[]> producer;
+    private KafkaSender sender;
+    private AsyncReporter reporter;
 
     @Override
     public void init(Config config) {
@@ -37,16 +41,24 @@ public class DefaultReporter implements Reporter {
             return;
         }
 
-        Properties props = new Properties();
-        props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
-        props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, ByteArraySerializer.class.getName());
-        props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, ByteArraySerializer.class.getName());
-        props.put(ProducerConfig.ACKS_CONFIG, "0");
-        props.put(ProducerConfig.CLIENT_ID_CONFIG, "agentx");
-        props.put(ProducerConfig.COMPRESSION_TYPE_CONFIG, "gzip");
-        props.put(ProducerConfig.COMPRESSION_GZIP_LEVEL_CONFIG, "1");
+        try {
+            Thread.currentThread().getContextClassLoader().loadClass(ByteArraySerializer.class.getName());
+        } catch (ClassNotFoundException e) {
+            LOGGER.warn("class not found", e);
+        }
+        LOGGER.info("class {} found", ByteArraySerializer.class.getName());
 
-        producer = new KafkaProducer<>(props);
+        sender = KafkaSender.newBuilder()
+                .bootstrapServers(bootstrapServers)
+                .topic(topic)
+                .encoding(Encoding.JSON)
+                .messageMaxBytes(maxBytes)
+                .build();
+
+        CheckResult check = sender.check();
+        LOGGER.info("sender check is {}", check);
+
+        reporter = AsyncReporter.builder(sender).messageMaxBytes(maxBytes).build();
     }
 
     public void report(AppLogData log) {
@@ -54,11 +66,17 @@ public class DefaultReporter implements Reporter {
             return;
         }
 
+        ClassLoader appClassLoader = Thread.currentThread().getContextClassLoader();
+        Thread.currentThread().setContextClassLoader(Agent.getAgentClassLoader());
         try {
-            producer.send(new ProducerRecord<>(topic, JsonUtils.encode(log)));
+            log.setAttributes(Agent.additionalAttributes);
+//            sender.send(Collections.singletonList(JsonUtils.encode(log)));
+            reporter.report(log);
+//            producer.send(new ProducerRecord<>(topic, JsonUtils.encode(log)));
         } catch (Throwable e) {
             LOGGER.warn("reporter log failed", e);
+        } finally {
+            Thread.currentThread().setContextClassLoader(appClassLoader);
         }
-
     }
 }
