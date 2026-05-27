@@ -25,6 +25,7 @@ public interface Plugin extends ConfigAware {
         TOMCAT("tomcat"),
         JEDIS("jedis"),
         LETTUCE_REDIS("lettuce-redis"),
+        EXECUTOR("executor")
         ;
 
         private final String name;
@@ -43,7 +44,9 @@ public interface Plugin extends ConfigAware {
         ENDPOINT("endpoint"),
         READ_EVENT("ready-event"),
         CACHE("cache"),
-        CLIENT("client");
+        CLIENT("client"),
+        POOL("pool"),
+        ;
 
         private final String name;
     }

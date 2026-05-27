@@ -103,6 +103,13 @@
             <scope>provided</scope>
         </dependency>
 
+        <!--    plugin: spring context    -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <!--    plugin: redis    -->
         <dependency>
             <groupId>redis.clients</groupId>
