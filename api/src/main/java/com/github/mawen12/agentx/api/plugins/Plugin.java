@@ -16,6 +16,7 @@ public interface Plugin extends ConfigAware {
     @AllArgsConstructor
     enum Domain {
         DRUID("druid"),
+        HIKARI("hikari"),
         HTTP_SERVLET("http-servlet"),
         JDBC("jdbc"),
         JVM("jvm"),

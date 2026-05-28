@@ -8,18 +8,18 @@ import java.util.Map;
 
 @AllArgsConstructor
 public class DruidDataSourceGaugeMetricModel implements GaugeMetricModel {
-    private final Integer activeCount;
-    private final Integer poolingCount;
-    private final Integer maxActive;
-    private final Integer waitThreadCount;
+    private final Integer active;
+    private final Integer idle;
+    private final Integer max;
+    private final Integer waitThread;
 
     @Override
     public Map<String, Object> toHashMap() {
         Map<String, Object> map = new HashMap<>();
-        map.put("active-count", activeCount);
-        map.put("pooling-count", poolingCount);
-        map.put("max-active", maxActive);
-        map.put("wait-thread-count", waitThreadCount);
+        map.put("active", active);
+        map.put("idle", idle);
+        map.put("max", max);
+        map.put("wait-thread", waitThread);
         return map;
     }
 }
