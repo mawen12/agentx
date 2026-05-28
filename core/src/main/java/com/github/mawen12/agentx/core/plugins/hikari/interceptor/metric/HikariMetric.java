@@ -6,6 +6,7 @@ import com.github.mawen12.agentx.api.metric.MetricRegistry;
 import com.github.mawen12.agentx.api.metric.NameFactory;
 import com.github.mawen12.agentx.api.metric.ServiceMetric;
 import com.github.mawen12.agentx.api.utils.ScheduleHelper;
+import com.github.mawen12.agentx.core.plugins.common.CommonPoolGaugeMetricModel;
 import com.zaxxer.hikari.pool.HikariPool;
 
 import java.lang.ref.WeakReference;
@@ -59,7 +60,7 @@ public class HikariMetric extends ServiceMetric implements Runnable {
                 LOGGER.info("registered hikari datasource instance {} was gc.", entry.getKey());
                 iter.remove();
             } else {
-                gauge(entry.getKey(), DEFAULT, () -> () -> new HikariDataSourceGaugeMetricModel(
+                gauge(entry.getKey(), DEFAULT, () -> () -> new CommonPoolGaugeMetricModel(
                         instance.getActiveConnections(),
                         instance.getIdleConnections(),
                         instance.getTotalConnections(),

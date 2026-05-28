@@ -1,4 +1,4 @@
-package com.github.mawen12.agentx.core.plugins.hikari.interceptor.metric;
+package com.github.mawen12.agentx.core.plugins.common;
 
 import com.github.mawen12.agentx.api.metric.GaugeMetricModel;
 import lombok.AllArgsConstructor;
@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @AllArgsConstructor
-public class HikariDataSourceGaugeMetricModel implements GaugeMetricModel {
+public class CommonPoolGaugeMetricModel implements GaugeMetricModel {
     private final Integer active;
     private final Integer idle;
     private final Integer max;

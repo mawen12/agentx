@@ -7,6 +7,7 @@ import com.github.mawen12.agentx.api.metric.MetricRegistry;
 import com.github.mawen12.agentx.api.metric.NameFactory;
 import com.github.mawen12.agentx.api.metric.ServiceMetric;
 import com.github.mawen12.agentx.api.utils.ScheduleHelper;
+import com.github.mawen12.agentx.core.plugins.common.CommonPoolGaugeMetricModel;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
@@ -70,7 +71,7 @@ public class DruidMetric extends ServiceMetric implements Runnable {
 //                        waitThreadCount
 //                ));
 
-                gauge(druidDataSource.getName(), DEFAULT, () -> () -> new DruidDataSourceGaugeMetricModel(
+                gauge(druidDataSource.getName(), DEFAULT, () -> () -> new CommonPoolGaugeMetricModel(
                         druidDataSource.getActiveCount(),
                         druidDataSource.getPoolingCount(),
                         druidDataSource.getMaxActive(),
