@@ -6,7 +6,7 @@ import com.github.mawen12.agentx.api.metric.MetricRegistry;
 import com.github.mawen12.agentx.api.metric.NameFactory;
 import com.github.mawen12.agentx.api.metric.ServiceMetric;
 import com.github.mawen12.agentx.api.utils.ScheduleHelper;
-import com.github.mawen12.agentx.core.plugins.druid.interceptor.metric.DruidDataSourceGaugeMetricModel;
+import com.github.mawen12.agentx.core.plugins.common.CommonPoolGaugeMetricModel;
 import org.apache.commons.pool2.impl.GenericObjectPool;
 
 import java.lang.ref.WeakReference;
@@ -18,7 +18,6 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static com.github.mawen12.agentx.api.metric.Metric.SubType.DEFAULT;
-import static com.github.mawen12.agentx.api.metric.Metric.SubType.ERROR;
 
 public class LettucePoolMetric extends ServiceMetric implements Runnable {
 
@@ -64,7 +63,7 @@ public class LettucePoolMetric extends ServiceMetric implements Runnable {
                 LOGGER.info("registered lettuce pool instance {} was closed.", entry.getKey());
                 iter.remove();
             } else {
-                gauge("generic-pool", DEFAULT, () -> () -> new DruidDataSourceGaugeMetricModel(
+                gauge("generic-pool", DEFAULT, () -> () -> new CommonPoolGaugeMetricModel(
                         pool.getNumActive(),
                         pool.getNumIdle(),
                         pool.getMaxTotal(),
