@@ -89,6 +89,13 @@
             <scope>provided</scope>
         </dependency>
 
+        <!--    plugin: hikari    -->
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <!--    plugin: logback    -->
         <dependency>
             <groupId>ch.qos.logback</groupId>
