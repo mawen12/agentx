@@ -5,6 +5,7 @@ import com.github.mawen12.agentx.api.metric.MetricRegistry;
 import com.github.mawen12.agentx.api.metric.NameFactory;
 import com.github.mawen12.agentx.api.metric.ServiceMetric;
 import com.github.mawen12.agentx.core.metric.LastMinutesCounterGauge;
+import org.springframework.data.redis.connection.RedisConnection;
 
 import static com.github.mawen12.agentx.api.metric.Metric.SubType.DEFAULT;
 import static com.github.mawen12.agentx.api.metric.Metric.SubType.ERROR;
