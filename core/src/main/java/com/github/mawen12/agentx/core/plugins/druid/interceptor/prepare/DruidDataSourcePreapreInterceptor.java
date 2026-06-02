@@ -10,6 +10,8 @@ import com.github.mawen12.agentx.api.metric.ServiceMetricRegistry;
 import com.github.mawen12.agentx.api.metric.Tags;
 import com.github.mawen12.agentx.core.plugins.druid.interceptor.metric.DruidMetric;
 
+import java.util.Objects;
+
 public class DruidDataSourcePreapreInterceptor implements Interceptor {
     public static DruidDataSourcePreapreInterceptor INSTANCE = new DruidDataSourcePreapreInterceptor();
 
@@ -25,14 +27,21 @@ public class DruidDataSourcePreapreInterceptor implements Interceptor {
 
     @Override
     public void before(MethodInfo methodInfo, Context ctx) {
-        // NOP
+        if (methodInfo.getInvoker() instanceof DruidDataSource) {
+            DruidDataSource newInstance = (DruidDataSource) methodInfo.getInvoker();
+            boolean isInit = newInstance.isInited();
+            ctx.put(DruidDataSource.class, isInit);
+        }
     }
 
     @Override
     public void after(MethodInfo methodInfo, Context ctx) {
         if (methodInfo.getInvoker() instanceof DruidDataSource) {
-            DruidDataSource newInstance = (DruidDataSource) methodInfo.getInvoker();
-            metric.registerAndRun(newInstance);
+            Boolean isInit = ctx.get(DruidDataSource.class);
+            if (Objects.equals(isInit, false)) {
+                DruidDataSource newInstance = (DruidDataSource) methodInfo.getInvoker();
+                metric.registerAndRun(newInstance);
+            }
         } else {
             LOGGER.warn("{} is not DruidDataSource", methodInfo.getInvoker().getClass().getName());
         }
