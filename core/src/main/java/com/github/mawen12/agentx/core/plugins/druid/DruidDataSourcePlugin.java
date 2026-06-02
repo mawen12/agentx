@@ -40,8 +40,8 @@ public class DruidDataSourcePlugin extends AbstractPlugin {
 
     @Override
     public Set<MethodMatcherWrapper> getMethodMatchers() {
-        return Collections.singleton(MethodMatcherWrapper.ofConstructor(
-                isConstructor().and(takesArguments(1))
+        return Collections.singleton(MethodMatcherWrapper.ofMethod(
+                named("init").and(takesNoArguments())
         ));
     }
 }
