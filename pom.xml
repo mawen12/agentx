@@ -16,7 +16,8 @@
     </modules>
 
     <properties>
-        <java.version>8</java.version>
+        <!-- support tomcat-9, not tomcat-10, when use tomcat-10, should import jakarta.servlet -->
+        <java.version>11</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <version.auto-service>1.1.1</version.auto-service>
