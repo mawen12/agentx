@@ -8,6 +8,7 @@ import io.prometheus.client.dropwizard.samplebuilder.DefaultSampleBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class AgentSampleBuilder extends DefaultSampleBuilder {
     private final Map<String, Object> additionalAttributes;
@@ -35,7 +36,7 @@ public class AgentSampleBuilder extends DefaultSampleBuilder {
         }
         for (Map.Entry<String, Object> entry : additionalAttributes.entrySet()) {
             labelNames.add(entry.getKey());
-            labelValues.add(entry.getValue().toString());
+            labelValues.add(Objects.toString(entry.getValue()));
         }
     }
 
