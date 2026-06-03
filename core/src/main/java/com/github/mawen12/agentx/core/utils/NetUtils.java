@@ -29,19 +29,24 @@ public class NetUtils {
             Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
             while (networkInterfaces.hasMoreElements()) {
                 NetworkInterface net = networkInterfaces.nextElement();
-                if (net.isLoopback()) {
+                // exclude loopback, virtual, unstarted
+                if (net.isLoopback() || net.isVirtual() || !net.isUp()) {
                     continue;
                 }
 
                 if (net.getName().startsWith("en") || net.getName().startsWith("eth")) {
                     String ip = ipaddress(net);
-                    if (!Objects.equals(ip, "")) {
+                    if (!StringUtils.isEmpty(ip)) {
                         return ip;
                     }
                 }
             }
         } catch (Exception e) {
+        }
 
+        try {
+            return InetAddress.getLocalHost().getHostAddress();
+        } catch (UnknownHostException e) {
         }
         return "UnknownIP";
     }
