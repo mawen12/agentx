@@ -71,7 +71,7 @@ public class Bootstrap {
             if (plugin instanceof ClassTransformer) {
                 ClassTransformer transformer = (ClassTransformer) plugin;
                 agentBuilder = transformer.build(agentBuilder);
-                LOGGER.info("register ClassTransformer: {}", transformer.getClass().getSimpleName());
+                LOGGER.info("register Plugin: {}", transformer.getClass().getSimpleName());
             }
             plugin.setConfig(Agent.config);
         }
