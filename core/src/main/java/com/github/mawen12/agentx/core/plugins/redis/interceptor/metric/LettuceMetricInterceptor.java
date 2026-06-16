@@ -19,10 +19,10 @@ public class LettuceMetricInterceptor extends BaseMetricInterceptor {
         String cmd = null;
         if (arg0 instanceof RedisCommand) {
             RedisCommand<?, ?, ?> redisCommand = (RedisCommand<?, ?, ?>) arg0;
-            cmd = redisCommand.getType().name();
+            cmd = redisCommand.getType().toString();
         } else if (arg0 instanceof Collection) {
             Collection<RedisCommand<?, ?, ?>> redisCommands = (Collection<RedisCommand<?, ?, ?>>) arg0;
-            cmd = "[" + String.join(",", redisCommands.stream().map(input -> input.getType().name()).collect(Collectors.toList()) + "]");
+            cmd = "[" + String.join(",", redisCommands.stream().map(input -> input.getType().toString()).collect(Collectors.toList()) + "]");
         }
 
         return cmd;
